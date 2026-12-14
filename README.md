@@ -52,3 +52,38 @@ Todos los horarios corresponden a Bogotá. Al recargar, el cliente vuelve a cons
 - Una confirmación concurrente puede ocupar la franja antes del registro. Si recibes `409 FRANJA_OCUPADA`, vuelve a consultar la disponibilidad. Para liberarla antes del inicio usa `PATCH /api/reservas/{id}/cancelar` con el ID de la reserva.
 
 Consulta los [requisitos](docs/requisitos.md), la [arquitectura y los contratos](docs/arquitectura.md) y las [verificaciones realizadas](docs/bitacora-ia.md).
+
+## Pruebas end-to-end con Playwright
+
+Desde `frontend/`, las pruebas E2E usan un backend aislado en `127.0.0.1:8081`, H2 en memoria y Vite en `127.0.0.1:5174`. No escriben en `data/reservasmart.mv.db`.
+
+Instalación inicial:
+
+```powershell
+Set-Location frontend
+npm.cmd ci
+npm.cmd run test:e2e:install
+```
+
+El entorno puede instalar Chromium. Si esta máquina dispone de Chrome instalado en `C:\Program Files\Google\Chrome\Application\chrome.exe`, `playwright.config.js` usa ese ejecutable para evitar depender de una descarga adicional.
+
+Ejecutar las pruebas:
+
+```powershell
+npm.cmd run test:e2e
+```
+
+Ejecutar solo escritorio o móvil:
+
+```powershell
+npm.cmd run test:e2e -- --project=desktop
+npm.cmd run test:e2e -- --project=mobile
+```
+
+Abrir el reporte HTML generado:
+
+```powershell
+npm.cmd run test:e2e:report
+```
+
+El reporte queda en `frontend/playwright-report/`, las capturas y trazas de fallo en `frontend/test-results/`. Los resultados se limpian al iniciar una ejecución nueva y los datos ficticios reciben nombres únicos.

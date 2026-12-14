@@ -23,7 +23,7 @@ El [plan de pruebas de la Actividad 2](actividad2/plan-pruebas.md) amplía los c
 
 | ID | Funcionalidad | Verificación | Estado |
 | --- | --- | --- | --- |
-| RNF-01 | [Cuatro vistas](arquitectura.md#pantallas-y-navegación) | PN-01 · Revisar idioma, azul corporativo y flujos en ambos anchos con Playwright e inspección visual. | Pendiente |
+| RNF-01 | [Cuatro vistas](arquitectura.md#pantallas-y-navegación) | PN-01 · Revisar idioma, azul corporativo y flujos en ambos anchos con Playwright e inspección visual. | Playwright ejecutado: 8 pruebas en 1280 px y 360 px aprobadas |
 | RNF-02 | [Cliente](arquitectura.md#componentes) y [capas](arquitectura.md#capas-del-backend) | PN-02 · Revisar dependencias entre capas y comprobar tráfico REST desde el navegador. | Capas y REST verificados. Navegador pendiente |
 | RNF-03 | Validación y errores | PN-03 · MockMvc y JPA. Verificar 400, 404, 409 y fallo controlado 500, mensajes seguros y reversión de cambios. | Verificados los cuatro estados por HTTP. MockMvc pendiente |
 | RNF-04 | Consultas locales | PN-04 · Medir el [escenario aprobado](requisitos.md#requisitos-no-funcionales) y contrastar cada máximo con 2 s. | Verificado en local. Máximo 21,06 ms |

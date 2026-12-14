@@ -222,3 +222,18 @@ El 14 de diciembre de 2026 se ejecutaron las pruebas de integración Spring Boot
 La versión JUnit administrada por Spring Boot 4.0.10 es JUnit Jupiter 6.0.3. Se descartó fijar JUnit 5.13.4 porque Spring Framework 7/Spring Test 7 exige la API JUnit 6 y produjo `NoSuchMethodError`. Las pruebas usan JUnit Jupiter y conservan la sintaxis Arrange, Act y Assert.
 
 El contrato y el esquema actuales no definen que el nombre de sala sea único. La prueba de integración comprobó el comportamiento real: dos salas pueden tener el mismo nombre y ambas reciben 201. Una regla de rechazo de duplicados requeriría un cambio funcional nuevo y aprobación del requisito.
+
+## 11. Estado ejecutado de Playwright
+
+El 14 de diciembre de 2026 se ejecutaron 8 pruebas E2E: 4 escritorio a 1280 px y 4 móvil a 360 px.
+
+- Navegación entre los cuatro módulos: aprobada.
+- Creación de sala y validaciones locales: aprobada.
+- Consulta de disponibilidad y creación de reserva: aprobada.
+- Prevención visual de duplicados y conflicto HTTP 409: aprobada.
+- Cancelación y reutilización de la franja: aprobada.
+- Resultado completo: 8 aprobadas, 0 fallos.
+- Capturas y trazas quedan en `frontend/test-results/`.
+- Reporte HTML queda en `frontend/playwright-report/`.
+
+Los servidores E2E usan el perfil `test`, H2 en memoria, backend `127.0.0.1:8081` y frontend `127.0.0.1:5174`. No modifican `data/reservasmart.mv.db`.

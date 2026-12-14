@@ -157,3 +157,50 @@ BUILD SUCCESS
 ```
 
 JaCoCo reportó 190 líneas cubiertas de 224 (84,82 %), superando RNF-05. El informe HTML está en `backend/target/site/jacoco/index.html` y los reportes Surefire en `backend/target/surefire-reports/`.
+
+## Pruebas end-to-end con Playwright
+
+**Fecha:** 14 de diciembre de 2026.
+
+**Archivos creados o modificados:**
+
+- `frontend/playwright.config.js`
+- `frontend/tests/e2e/helpers.js`
+- `frontend/tests/e2e/navegacion.spec.js`
+- `frontend/tests/e2e/salas.spec.js`
+- `frontend/tests/e2e/reservas.spec.js`
+- `frontend/package.json`
+- `README.md`
+
+Playwright se configuró con base URL `127.0.0.1:5174`, backend aislado `127.0.0.1:8081`, H2 en memoria, reporter HTML, capturas ante fallos y trazas conservadas ante fallos. Se ejecutaron proyectos desktop y mobile con 1280 y 360 px.
+
+**Correcciones observadas:**
+
+- Se corrigió la ruta del script que inicia el backend de prueba.
+- Se desactivó video porque requería FFmpeg externo no disponible.
+- Se configuró Chrome local como ejecutable del navegador.
+- Los selectores se ajustaron a nombres reales: “Crear sala”, celdas exactas y filas por nombre.
+- Se añadió un filtro por capacidad dentro de la fila creada para evitar coincidencias con otras salas.
+
+**Ejecución final observada:**
+
+```text
+desktop: 4 pruebas aprobadas
+mobile: 4 pruebas aprobadas
+8 pruebas aprobadas, 0 fallos
+BUILD SUCCESS
+```
+
+Los escenarios cubrieron navegación, validaciones de sala, disponibilidad, alta confirmada, conflicto HTTP 409 contra la misma franja, cancelación y reutilización.
+
+**Comandos verificados:**
+
+```powershell
+Set-Location frontend
+npm.cmd run test:e2e -- --project=desktop
+npm.cmd run test:e2e -- --project=mobile
+npm.cmd run test:e2e
+npm.cmd run test:e2e:report
+```
+
+El reporte HTML quedó en `frontend/playwright-report/`. Las capturas y trazas de una ejecución fallida anterior quedaron como evidencia en `frontend/test-results/`; no contienen datos personales.
