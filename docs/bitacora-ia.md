@@ -69,3 +69,15 @@ Se confirmaron Java 25.0.2, Maven 3.9.16, Boot 4.0.10 y springdoc 3.0.3. El prim
 **Cierre.** El JAR se inició dos veces con su configuración definitiva. En el segundo arranque Flyway no encontró migraciones pendientes y las consultas devolvieron las mismas cuatro salas y cuatro reservas. Se detuvieron los procesos de verificación con `Stop-Process` y se confirmó que el puerto 8080 quedó libre. Se comprobaron 27 enlaces locales y las 18 filas de la matriz.
 
 **Pendiente.** Revisar el backend. Las comprobaciones se realizaron sin agregar pruebas unitarias, cobertura, CI/CD ni frontend. La [matriz](matriz-trazabilidad.md) mantiene identificadas las verificaciones que faltan.
+
+##   — Interacción 5. Plan de pruebas de la Actividad 2
+
+Se analizó el proyecto existente sin modificar código fuente ni generar pruebas. Se revisaron `AGENTS.md`, manifiestos Maven/npm, requisitos, arquitectura, controladores, servicios, repositorios, entidades/migraciones, configuración de H2 y las cuatro vistas React.
+
+**Resultado.** Se creó [docs/actividad2/plan-pruebas.md](actividad2/plan-pruebas.md) con objetivos, alcance, prioridades P0/P1/P2, estrategia por niveles, datos sintéticos, reloj controlado, matriz positiva/negativa/límite y herramientas compatibles con las versiones reales.
+
+**Hallazgos documentados.** Las dependencias del backend no incluyen actualmente `spring-boot-starter-test` ni JaCoCo; el frontend no incluye Vitest, React Testing Library ni Playwright. La implementación existente tiene reglas críticas en `ReservaService`, `SalaService`, `Horario`, repositorios JPA y restricción única H2. Los riesgos prioritarios son concurrencia, precisión horaria, desactivación con reservas futuras, cancelación en el instante de inicio, reinicio/persistencia e indicadores por día.
+
+**Comandos ejecutados.** Inspección mediante `Get-ChildItem`, `Get-Content`, búsquedas `Select-String` y revisión de archivos. No se ejecutaron compilaciones, instalaciones, servidores ni pruebas de aplicación, porque esta actividad se limitó al plan y no autorizó modificar implementación ni generar pruebas.
+
+**Pendiente.** Presentar el plan para revisión y obtener aprobación explícita antes de crear dependencias, archivos de prueba, configuración JaCoCo o suites frontend/E2E.
