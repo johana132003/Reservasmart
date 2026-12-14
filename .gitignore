@@ -1,0 +1,51 @@
+# Variables de entorno y secretos locales
+.env
+.env.*
+!.env.example
+*.local
+*.secrets.*
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+
+# Bases H2 y otras bases locales
+*.mv.db
+*.trace.db
+*.lock.db
+*.db
+*.sqlite
+*.sqlite3
+/data/
+
+# Java y Maven
+target/
+*.class
+*.jar
+*.war
+hs_err_pid*
+
+# Node, Vite y pruebas frontend
+node_modules/
+dist/
+coverage/
+.vitest/
+playwright-report/
+test-results/
+
+# Herramientas y sistema operativo
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Material academico privado; los documentos Markdown del proyecto se versionan
+/material-academico/
+/material_academico/
+/recursos-academicos/
+/recursos_academicos/
+/entregas-academicas/
+/entregas_academicas/
+/privado/
