@@ -237,3 +237,15 @@ El 14 de diciembre de 2026 se ejecutaron 8 pruebas E2E: 4 escritorio a 1280 px y
 - Reporte HTML queda en `frontend/playwright-report/`.
 
 Los servidores E2E usan el perfil `test`, H2 en memoria, backend `127.0.0.1:8081` y frontend `127.0.0.1:5174`. No modifican `data/reservasmart.mv.db`.
+
+## 12. Consolidación final
+
+El entorno completo fue ejecutado el 14 de diciembre de 2026:
+
+- Backend: 40 pruebas aprobadas y 0 fallos.
+- JaCoCo: 190 líneas cubiertas de 224, 84,82 %.
+- Playwright: 8 pruebas aprobadas y 0 fallos.
+- Vitest: 0 archivos unitarios frontend encontrados; estado omitido/no ejecutado.
+- Vite build: aprobado.
+
+El informe detallado y verificable está en [resultados-pruebas.md](resultados-pruebas.md).

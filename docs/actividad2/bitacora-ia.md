@@ -204,3 +204,17 @@ npm.cmd run test:e2e:report
 ```
 
 El reporte HTML quedó en `frontend/playwright-report/`. Las capturas y trazas de una ejecución fallida anterior quedaron como evidencia en `frontend/test-results/`; no contienen datos personales.
+
+## Consolidación final del entorno completo
+
+**Fecha:** 14 de diciembre de 2026.
+
+Se volvió a ejecutar el backend con `clean verify`: 40 pruebas backend aprobadas, 0 fallos y 0 errores. JaCoCo informó 190 líneas cubiertas de 224, equivalente a 84,82 % y cumplimiento de RNF-05.
+
+Se volvió a ejecutar Playwright completo: 8 pruebas aprobadas, 4 a 1280 px y 4 a 360 px.
+
+Se ejecutó Vitest con el comando configurado. Al no existir archivos `src/**/*.test.js` o `src/**/*.test.jsx`, Vitest terminó con código 0 y informó `No test files found`. Se clasificó como omitido/no ejecutado, no como aprobado.
+
+Se detectó y corrigió que Vitest podía descubrir las pruebas Playwright. La configuración Vite ahora limita Vitest a `src/**/*.test.*` y excluye `tests/e2e/**`.
+
+Se creó [docs/actividad2/resultados-pruebas.md](resultados-pruebas.md) con resumen, matriz de identificadores, requisito asociado, resultados esperados/obtenidos, estados, evidencia, correcciones y cobertura real.
